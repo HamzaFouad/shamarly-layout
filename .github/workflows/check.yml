@@ -22,8 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python: ["3.9", "3.12", "3.14"]
+        python: ["3.12", "3.14"]
         include:
+          - { os: ubuntu-24.04, python: "3.9" } # the newest Ubuntu has no Python 3.9
           - { os: macos-latest, python: "3.14" }
           - { os: windows-latest, python: "3.14" }
     env:
