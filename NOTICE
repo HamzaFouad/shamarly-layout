@@ -4,9 +4,14 @@ Copyright 2026 Tasmee (tasmee.net)
 This product includes software made by Tasmee (tasmee.net).
 https://github.com/HamzaFouad/shamarly-layout
 
-The code (tools/, tests/ and .github/) is under the Apache License 2.0, see LICENSE.
+The code (tools/, tests/, examples/ and .github/) is under the Apache License 2.0, see LICENSE.
 The data and the documents (source/, data/, docs/ and the text files in the main
 folder) are under CC BY 4.0, see LICENSE-DATA. Credit line for the data:
 
 Shamarly page layout by Tasmee (tasmee.net), CC BY 4.0
 https://github.com/HamzaFouad/shamarly-layout
+
+The pictures in docs/images/ were drawn from the data. The Quran text seen in them is
+the Tanzil Quran Text (Uthmani, version 1.1), Copyright (C) 2007-2026 Tanzil Project,
+CC BY 3.0, https://tanzil.net. The font seen in them is Amiri Quran, SIL Open Font License 1.1.
+Neither the text nor the font is part of this project.
