@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this layout, please credit it as below."
+title: "shamarly-layout: the page layout of the classic Shamarly mushaf"
+type: dataset
+authors:
+  - name: "Tasmee"
+    website: "https://tasmee.net"
+version: 0.1.0
+license: CC-BY-4.0
+repository-code: "https://github.com/HamzaFouad/shamarly-layout"
+abstract: "Which words stand on which line of the classic Shamarly print of the Quran: 521 pages, 15 lines. Words are named by surah, ayah and word number. Pre-release, not yet approved by human reviewers."

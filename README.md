@@ -1,0 +1,188 @@
+# shamarly-layout
+
+[اقرأ بالعربية](README.ar.md)
+
+This project says which words stand on which line of the classic Shamarly mushaf: 521 pages, 15 lines a page.
+
+Many people memorise the Quran from this print. They remember where a word stands on the page. With this data, an app can keep each word on the page and line they know.
+
+It holds no Quran text, no pictures and no fonts. Words are named by number: `2:255:3` is surah 2, ayah 255, word 3.
+
+It is free for everyone, also in commercial apps. We only ask for [credit](#how-to-credit).
+
+## Status
+
+**Checked by six automated checkers; not yet approved by human reviewers. Do not ship it to readers yet.**
+
+Version 0.1.0. Every data file says `status: "pre-release"`.
+
+### Scores of the six checkers
+
+<!-- SCORES:BEGIN -->
+**Lines: no open doubt. No line start or end had to be changed.** This is not proof of 100%.
+
+To test the checkers, we planted errors on purpose and counted how many they caught.
+
+| Checker | Lines read of 7,463 | Planted errors caught | Doubts raised | Still open |
+|---|---|---|---|---|
+| 1. AI reader: first and last word of each line, blind | 7,463 | 317 of 320 | 27 | 0 |
+| 2. AI reader: whole lines, blind | 7,463 | 308 of 320 | 127 | 0 |
+| 3. AI reader: the King Fahd edition on the same pages, blind | 7,450 | 316 of 320 | 79 | 0 |
+| 4. AI reader: every word, our line beside the print | 7,463 | 340 of 340 | 14 | 0 |
+| 5. Program: word shapes, ayah signs and their numbers | 7,463 | 44,772 of 44,772 | 51 | 0 |
+| 6. Program: every word against two texts | 7,463 | 321 of 400 | 0 | 0 |
+
+- Every doubt was looked at again at full size. The checkers found one real mistake, a quarter sign (before 47:34, not 47:33). It is corrected here.
+- Checker 3 cannot speak for pages 1 and 2: that edition has other line breaks there.
+- Checker 6 cannot see a line break that is moved on both lines at once. Checkers 1 to 5 can.
+- The four AI readers are all Claude models. They could share a blind spot. That is why people still have to read it.
+<!-- SCORES:END -->
+
+### What people still have to do
+
+- Read all 521 pages against a paper copy.
+- A second reading, by someone who memorised the Quran from this print.
+- A scholar's answer on the pause marks, before they are added.
+
+## A small example
+
+What stands on page 3, line 2?
+
+```python
+import json
+
+with open("data/shamarly-layout.json", encoding="utf-8") as f:
+    layout = json.load(f)
+
+page = layout["pages"][3 - 1]
+line = next(x for x in page["lines"] if x["line"] == 2)
+print(line["first"], "to", line["last"])
+```
+
+```
+2:6:1 to 2:6:9
+```
+
+So this line starts at word 1 of ayah 2:6 and ends at word 9.
+
+Where does ayah 2:255 begin?
+
+```
+sqlite3 data/shamarly-layout.sqlite "SELECT page, line FROM ayahs WHERE surah = 2 AND ayah = 255"
+```
+
+```
+35|8
+```
+
+## How to use it
+
+Download the folder. There is nothing to install.
+
+| File in `data/` | Holds |
+|---|---|
+| `shamarly-layout.json` | everything, page by page |
+| `shamarly-lines.csv` | one row for each line |
+| `shamarly-items.csv` | one row for each word and sign |
+| `shamarly-ayahs.csv` | where each ayah begins |
+| `shamarly-layout.sqlite` | the three tables in one database |
+
+All columns are explained in [docs/FORMAT.md](docs/FORMAT.md).
+
+To draw a page you need two more things: a Quran text or font, and permission to use it. Get them from their own source. The King Fahd Complex has fonts at [qurancomplex.gov.sa](https://qurancomplex.gov.sa/). A text is at [tanzil.net](https://tanzil.net/).
+
+**Before you start, compare the word counts.** Some texts split a few words in another way. Then the numbers would shift. The right count for each ayah is in `source/ayah-words.tsv`.
+
+**Page numbers.** `page` counts al-Fatiha as page 1 and ends at 521. Some apps count the same pages from 2 to 522. That number is `page_plus_one`: ours plus one.
+
+To check the files yourself (Python 3.9 or newer):
+
+```
+python3 tools/check.py
+python3 tools/build.py --check
+python3 -m unittest discover -s tests
+```
+
+## How to credit
+
+Put this line in your app's About or licences page. Keep the link:
+
+```
+Shamarly page layout by Tasmee (tasmee.net), CC BY 4.0 - https://github.com/HamzaFouad/shamarly-layout
+```
+
+If you changed the data, say so there.
+
+## Is your copy the same print?
+
+This is the classic print, in the hand of the calligrapher Muhammad Saad Haddad. Its pages may stop in the middle of an ayah. Ours do so on 368 of 521 pages.
+
+Open your copy at these pages. In the classic print they end **inside** an ayah:
+
+| Our page | Page if yours starts at 2 | First on the page | Last on the page |
+|---|---|---|---|
+| 3 | 4 | 2:5, word 1 | 2:16, word 5 |
+| 4 | 5 | 2:16, word 6 | 2:24, word 11 |
+| 50 | 51 | 3:80, word 1 | 3:89, word 9 |
+| 100 | 101 | 5:92, word 6 | 5:99, word 5 |
+| 150 | 151 | 8:59, word 3 | 8:67, word 17 |
+| 256 | 257 | 19:49, word 10 | 19:63, word 3 |
+| 300 | 301 | 25:6, word 8 | 25:18, word 18 |
+| 350 | 351 | 33:9, word 1 | 33:19, word 2 |
+| 400 | 401 | 41:6, word 15 | 41:16, word 13 |
+| 500 | 501 | 79:35, word 1 | 80:18, word 2 |
+
+- **Every page ends with a whole ayah?** Then you have the newer Shamarly print, or another mushaf. This data is not for it.
+- **604 pages?** That is the Madinah mushaf. This data is not for it.
+- **The King Fahd edition on Shamarly pages?** It is almost the same. In the pictures we compared, pages 1 and 2 have other line breaks. The end sign of 19:58, 27:26 and 114:5 stands at the start of the next line.
+
+## How it was made
+
+1. A program matched pictures of the print with the order of the words. This gave a first table.
+2. The table was compared with pictures of two prints. They agree on 7,447 of 7,463 text lines. The other 16 lines rest on Haddad's print alone: 13 on pages 1 and 2, and one each on pages 256, 316 and 521.
+3. In an earlier check, two AI readers looked at both ends of every text line. No line break had to be changed. Both were the same kind of AI, so they could share a blind spot.
+4. Six new checkers went over every line again, each alone. See [Scores](#scores-of-the-six-checkers).
+5. `tools/check.py` proves that every word of the 6,236 ayahs is there once, in order, with no gap.
+
+What we know is weak:
+
+- Page 18, line 2: in the pictures the ring of ayah 131 is badly inked. A person should look at it.
+- Ten ayah numbers are blurred by ink in the pictures we used. The order of the ayahs and the second print agree with ours: 2:34, 2:131, 2:134, 2:233, 4:138, 10:73, 16:53, 17:36, 26:134 and 75:34.
+- No paper copy was used yet, only pictures.
+
+### Pictures we compared
+
+Nothing from them is in this project.
+
+- The classic print: the "Shemerly" pages of [Quran for Android](https://github.com/quran/quran_android).
+- The King Fahd edition on the same pages: [m-qpc-shamarly](https://github.com/quran8vs/m-qpc-shamarly) and [shamarly-pages](https://github.com/cooolv/shamarly-pages). Both show the same edition, so they count as one.
+
+The file of ayah positions from Quran for Android helped our program find the lines in the pictures.
+
+We also looked at the word data of [quran-shamarly-data](https://github.com/ElshazlyGSM/quran-shamarly-data), only as a hint for where to look. We thank them all.
+
+## What this does not give you
+
+The licence covers our own work only: the tables, the documents and the code. It gives you **no right** to:
+
+- the Shamarly print, its pictures or its name,
+- the fonts of the King Fahd Complex,
+- any Quran text.
+
+This is an independent project. The Shamarly press, the calligrapher's family, the King Fahd Complex and the projects named above did not endorse it.
+
+## Planned
+
+| Part | State |
+|---|---|
+| Pause marks of the Shamarly print, with counts | planned |
+| Position of each word on its line | planned |
+
+## You found a wrong line?
+
+Please tell us. Open an issue here and choose "Wrong line". Give the page, the line, and what your paper copy shows. More in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licences
+
+- Data and documents: [CC BY 4.0](LICENSE-DATA)
+- Code: [Apache 2.0](LICENSE), with [NOTICE](NOTICE)

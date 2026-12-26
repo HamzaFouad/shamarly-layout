@@ -1,0 +1,46 @@
+name: Wrong line / سطر غير مطابق
+description: A line here is not like the paper print. / سطر هنا لا يطابق النسخة الورقية.
+title: "Wrong line: page , line "
+labels: ["wrong line"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please look at a paper copy, not at memory. Do not upload scans or photos.
+        جزاك الله خيرًا. انظر في نسخة ورقية من فضلك، ولا تعتمد على الحفظ. ولا ترفع صورًا للمصحف.
+  - type: input
+    id: page
+    attributes:
+      label: Page / الصفحة
+      description: The number printed on your page. / الرقم المطبوع على الصفحة عندك.
+    validations:
+      required: true
+  - type: dropdown
+    id: count
+    attributes:
+      label: What number is on the page of al-Fatiha in your copy? / ما رقم صفحة الفاتحة في نسختك؟
+      options:
+        - "1"
+        - "2"
+        - No number, or I do not know / لا رقم أو لا أعرف
+    validations:
+      required: true
+  - type: input
+    id: line
+    attributes:
+      label: Line, from the top / السطر من الأعلى
+      description: 1 to 15. The frame of a surah name counts as two lines. / من ١ إلى ١٥، وإطار اسم السورة سطران.
+    validations:
+      required: true
+  - type: textarea
+    id: paper
+    attributes:
+      label: What does the paper show? / ماذا في النسخة الورقية؟
+      description: The first word and the last word of the line, with the surah and ayah. / أول كلمة وآخر كلمة في السطر، مع السورة والآية.
+    validations:
+      required: true
+  - type: input
+    id: copy
+    attributes:
+      label: Your copy / نسختك
+      description: Publisher and year, if you know them. / الناشر وسنة الطبع إن عرفتهما.
