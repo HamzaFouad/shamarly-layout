@@ -1,2 +1,3 @@
 * text eol=lf
 *.sqlite binary
+*.png binary
