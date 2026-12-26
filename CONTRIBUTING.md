@@ -14,6 +14,17 @@ One report is enough to stop a line. We look at that line again before anything 
 
 ## You want to change a file
 
+Nobody writes to `main` directly, not even us. Every change is a pull request:
+
+1. Fork the project and make a branch.
+2. Make one change. Small pull requests are read sooner.
+3. Run the checks below.
+4. Open the pull request and fill in its form. The checks run by themselves on Linux, macOS and Windows.
+5. The maintainer reads it and merges it.
+
+For a big change, open an issue first, so that no work is lost.
+
+
 - Line breaks: change `source/layout.tsv` only. A break sits on two lines, so change both.
 - Never edit files in `data/` by hand. Run `python3 tools/build.py`.
 - Then run:
@@ -27,7 +38,7 @@ python3 -m unittest discover -s tests
 
 ## What we do not take
 
-- Pictures, scans or fonts.
+- Pictures or scans of any print, and fonts.
 - Quran text. This project only names words by number.
 - Data copied from another project.
 - A change made from memory. Look at the paper.
