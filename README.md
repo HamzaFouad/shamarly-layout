@@ -2,13 +2,24 @@
 
 [اقرأ بالعربية](README.ar.md)
 
+[![check](https://github.com/HamzaFouad/shamarly-layout/actions/workflows/check.yml/badge.svg)](https://github.com/HamzaFouad/shamarly-layout/actions/workflows/check.yml)
+[![release](https://img.shields.io/github/v/release/HamzaFouad/shamarly-layout?include_prereleases&label=release)](https://github.com/HamzaFouad/shamarly-layout/releases)
+[![data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-357a5a)](LICENSE-DATA)
+[![code: Apache 2.0](https://img.shields.io/badge/code-Apache%202.0-357a5a)](LICENSE)
+
 This project says which words stand on which line of the classic Shamarly mushaf: 521 pages, 15 lines a page.
 
 Many people memorise the Quran from this print. They remember where a word stands on the page. With this data, an app can keep each word on the page and line they know.
 
-It holds no Quran text, no pictures and no fonts. Words are named by number: `2:255:3` is surah 2, ayah 255, word 3.
+The data holds no Quran text, no scans of the print and no fonts. Words are named by number: `2:255:3` is surah 2, ayah 255, word 3.
 
 It is free for everyone, also in commercial apps. We only ask for [credit](#how-to-credit).
+
+| The data: page 3 | With a text and a font | A memorising app: words hidden, places kept |
+|:---:|:---:|:---:|
+| ![The data: page 3](docs/images/page-3-layout.png) | ![With a text and a font](docs/images/page-3-text.png) | ![A memorising app: words hidden, places kept](docs/images/page-3-hidden.png) |
+
+Drawn by [`examples/draw_page.py`](examples/draw_page.py), not scanned. The text is from the [Tanzil Project](https://tanzil.net) and the font is [Amiri Quran](https://github.com/aliftype/amiri); neither is in this project. The pause marks are those of that text, not of the Shamarly print.
 
 ## Status
 
@@ -23,14 +34,16 @@ Version 0.1.0. Every data file says `status: "pre-release"`.
 
 To test the checkers, we planted errors on purpose and counted how many they caught.
 
-| Checker | Lines read of 7,463 | Planted errors caught | Doubts raised | Still open |
-|---|---|---|---|---|
-| 1. AI reader: first and last word of each line, blind | 7,463 | 317 of 320 | 27 | 0 |
-| 2. AI reader: whole lines, blind | 7,463 | 308 of 320 | 127 | 0 |
-| 3. AI reader: the King Fahd edition on the same pages, blind | 7,450 | 316 of 320 | 79 | 0 |
-| 4. AI reader: every word, our line beside the print | 7,463 | 340 of 340 | 14 | 0 |
-| 5. Program: word shapes, ayah signs and their numbers | 7,463 | 44,772 of 44,772 | 51 | 0 |
-| 6. Program: every word against two texts | 7,463 | 321 of 400 | 0 | 0 |
+| Checker | Planted errors caught | Still open |
+|---|---|---|
+| 1. AI reader: line ends, blind | 317 of 320 | 0 |
+| 2. AI reader: whole lines, blind | 308 of 320 | 0 |
+| 3. AI reader: the King Fahd edition on the same pages, blind | 316 of 320 | 0 |
+| 4. AI reader: every word, our line beside the print | 340 of 340 | 0 |
+| 5. Program: word shapes, ayah signs and their numbers | 44,772 of 44,772 | 0 |
+| 6. Program: every word against two texts | 321 of 400 | 0 |
+
+How the checks were made, what they cannot prove, and how fast the files are: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 - Every doubt was looked at again at full size. The checkers found one real mistake, a quarter sign (before 47:34, not 47:33). It is corrected here.
 - Checker 3 cannot speak for pages 1 and 2: that edition has other line breaks there.
@@ -95,7 +108,23 @@ To draw a page you need two more things: a Quran text or font, and permission to
 
 **Page numbers.** `page` counts al-Fatiha as page 1 and ends at 521. Some apps count the same pages from 2 to 522. That number is `page_plus_one`: ours plus one.
 
-To check the files yourself (Python 3.9 or newer):
+### Draw a page
+
+```
+python3 examples/draw_page.py 3
+```
+
+This writes `page.html` with the words as numbers. With a text of your own, the page looks like the pictures above:
+
+```
+python3 examples/draw_page.py 3 521 --text quran-uthmani.txt --hide 2:11
+```
+
+![Pages 521 and 101, drawn from the data](docs/images/pages-521-and-101.png)
+
+### Check the files
+
+Python 3.9 or newer, nothing to install:
 
 ```
 python3 tools/check.py
@@ -180,7 +209,11 @@ This is an independent project. The Shamarly press, the calligrapher's family, t
 
 ## You found a wrong line?
 
-Please tell us. Open an issue here and choose "Wrong line". Give the page, the line, and what your paper copy shows. More in [CONTRIBUTING.md](CONTRIBUTING.md).
+Please tell us. Open an issue here and choose "Wrong line". Give the page, the line, and what your paper copy shows.
+
+## You want to help?
+
+Every change comes in by a pull request, ours too. How to do it: [CONTRIBUTING.md](CONTRIBUTING.md). How we treat each other: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Licences
 
