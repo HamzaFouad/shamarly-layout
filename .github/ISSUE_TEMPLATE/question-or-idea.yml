@@ -1,0 +1,15 @@
+name: Question, idea or a problem with a program / سؤال أو اقتراح أو خلل في برنامج
+description: Anything that is not a wrong line. / كل ما ليس سطرًا غير مطابق.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is it about? / ما الموضوع؟
+      description: For a problem, say what you ran and what it printed. / إن كان خللًا فاكتب ما شغّلته وما ظهر لك.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / الإصدار
+      placeholder: "0.1.0"
