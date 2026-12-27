@@ -25,13 +25,11 @@ This is the Shamarly mushaf («مصحف الشمرلي»), handwritten by Muhamm
 
 ## What the data gives you
 
-| The data: page 3 | With a text and a font | A memorising app: words hidden, places kept |
+| Where every word sits | Colour a word | Hide words, keep their places |
 |:---:|:---:|:---:|
-| ![The data: page 3](docs/images/page-3-layout.png) | ![With a text and a font](docs/images/page-3-text.png) | ![A memorising app: words hidden, places kept](docs/images/page-3-hidden.png) |
+| ![Page 3 with a border around every word](docs/images/real-page-3-boxes.png) | ![Page 3 with six words in red](docs/images/real-page-3-coloured.png) | ![Page 3 with the words hidden from ayah 11 on](docs/images/real-page-3-hidden.png) |
 
-**These pictures show the line breaks only.** They do not look like the real pages above.
-
-Drawn by [`examples/draw_page.py`](examples/draw_page.py), not scanned. The text is from the [Tanzil Project](https://tanzil.net) and the font is [Amiri Quran](https://github.com/aliftype/amiri); neither is in this project. The pause marks are those of that text, not of the Shamarly print.
+This is page 3 again. [`tools/draw_word.py`](tools/draw_word.py) made all three from the page image and `data/word-positions.json`.
 
 ## Which way do you need?
 
@@ -66,7 +64,11 @@ In your app, keep the whole image: do not cut it. You may make it bigger or smal
 python3 examples/draw_page.py 3 --text quran-uthmani.txt
 ```
 
-You get the Shamarly lines in the letters of your font. It does not look like the handwritten print. More in [Draw a page](#draw-a-page).
+You get the Shamarly lines in the letters of your font. **It does not look like the handwritten print:**
+
+<img src="docs/images/page-3-text.png" width="300" alt="Page 3 drawn with a digital font">
+
+Drawn by [`examples/draw_page.py`](examples/draw_page.py), not scanned. The text is from the [Tanzil Project](https://tanzil.net) and the font is [Amiri Quran](https://github.com/aliftype/amiri); neither is in this project. The pause marks are those of that text, not of the Shamarly print. More in [Draw a page](#draw-a-page).
 
 ### C. Only the place
 
@@ -166,7 +168,7 @@ To draw a page you need two more things: a Quran text or font, and permission to
 python3 examples/draw_page.py 3
 ```
 
-This writes `page.html` with the words as numbers. With a text of your own, the page looks like the pictures above:
+This writes `page.html` with the words as numbers. With a text of your own, the page looks like the picture below:
 
 ```
 python3 examples/draw_page.py 3 521 --text quran-uthmani.txt --hide 2:11
@@ -269,7 +271,7 @@ What we know is weak:
 
 ### Pictures we compared
 
-Only the three small page images at the top of this page are in this project.
+Only the small page images at the top of this page are in this project.
 
 - The classic print: the "Shemerly" pages of [Quran for Android](https://github.com/quran/quran_android).
 - The King Fahd edition on the same pages: [m-qpc-shamarly](https://github.com/quran8vs/m-qpc-shamarly) and [shamarly-pages](https://github.com/cooolv/shamarly-pages). Both show the same edition, so they count as one.
