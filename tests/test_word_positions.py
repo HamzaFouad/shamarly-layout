@@ -70,6 +70,11 @@ class WordPositions(unittest.TestCase):
         self.d["pages"][99]["lines"].pop()
         self.sees("is missing")
 
+    def test_part_of_a_basmala_left_out(self):
+        line = next(x for x in self.d["pages"][482]["lines"] if x["kind"] == "basmala")
+        line["right"] = 0.59215
+        self.sees("too narrow")
+
     def test_box_upside_down(self):
         self.line["left"], self.line["right"] = self.line["right"], self.line["left"]
         self.sees("the box is wrong")

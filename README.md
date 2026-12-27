@@ -202,7 +202,7 @@ Start and width are parts of the line's length, so a bigger or smaller copy of t
 - **Only for Haddad's classic print.** The King Fahd letters have other widths, and their fonts already give them.
 - We measured it ourselves, with our own program, from pictures of the print. We did not read, copy or compare anyone else's word places. The program is in `tools/measure/`. No full-size page image is in this project.
 - Where a letter reaches over its neighbour, the border is a line of a few points, so hardly any ink is cut (more than 10 points in 32 words, all marked not sure).
-- 578 words and signs are marked `"sure": false`. Look at those before you use them.
+- 580 words and signs are marked `"sure": false`. Look at those before you use them.
 
 How it was tested, by AI readers and programs, not by people:
 
