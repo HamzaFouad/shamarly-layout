@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shamarly word positions",
+  "type": "object",
+  "required": ["name", "version", "status", "warning", "license", "credit", "print", "units", "pages"],
+  "properties": {
+    "name": {"const": "shamarly-word-positions"},
+    "version": {"type": "string"},
+    "status": {"const": "pre-release"},
+    "pages": {"type": "array", "minItems": 521, "maxItems": 521, "items": {"$ref": "#/$defs/page"}}
+  },
+  "$defs": {
+    "part": {"type": "number", "minimum": 0, "maximum": 1},
+    "point": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "items": false, "minItems": 2},
+    "path": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/point"}},
+    "page": {
+      "type": "object", "required": ["page", "lines"], "additionalProperties": false,
+      "properties": {
+        "page": {"type": "integer", "minimum": 1, "maximum": 521},
+        "lines": {"type": "array", "items": {"$ref": "#/$defs/line"}}
+      }
+    },
+    "line": {
+      "type": "object", "required": ["line", "kind", "top", "height", "left", "right"], "additionalProperties": false,
+      "properties": {
+        "line": {"type": "integer", "minimum": 1, "maximum": 15},
+        "kind": {"enum": ["text", "basmala"]},
+        "top": {"$ref": "#/$defs/part"}, "height": {"$ref": "#/$defs/part"},
+        "left": {"$ref": "#/$defs/part"}, "right": {"$ref": "#/$defs/part"},
+        "words": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/word"}},
+        "borders": {"type": "array", "items": {"oneOf": [{"type": "number"}, {"$ref": "#/$defs/path"}]}},
+        "below": {"$ref": "#/$defs/path"}
+      },
+      "if": {"properties": {"kind": {"const": "text"}}}, "then": {"required": ["words", "borders"]}
+    },
+    "word": {
+      "type": "object", "required": ["id", "start", "width", "sure"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9]{1,3}:[0-9]{1,3}:([0-9]{1,3}|E|R)$"},
+        "start": {"$ref": "#/$defs/part"}, "width": {"$ref": "#/$defs/part"}, "sure": {"type": "boolean"}
+      }
+    }
+  }
+}

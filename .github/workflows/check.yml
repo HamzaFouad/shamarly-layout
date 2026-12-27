@@ -38,6 +38,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python tools/check.py
       - run: python tools/build.py --check
+      - run: python tools/check_words.py
       - run: python -m unittest discover -s tests
 
   # one name for the branch rule, whatever the list above holds

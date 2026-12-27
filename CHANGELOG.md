@@ -16,4 +16,9 @@
 - The quarter sign of page 429 stands before 47:34, as in the print.
 - Not yet approved by human reviewers.
 
-Planned: pause marks, word positions.
+Added, pre-release:
+
+- `data/word-positions.json`: where each of the 77,433 words and 6,435 signs sits on its line. A separate file. The line files did not change.
+- `tools/check_words.py`, `tools/draw_word.py`, `tools/measure/`, `schema/word-positions.schema.json`.
+
+Planned: pause marks.
