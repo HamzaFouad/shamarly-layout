@@ -27,13 +27,11 @@
 
 ## ما تعطيك البيانات
 
-| البيانات: الصفحة ٣ | مع نص وخط | تطبيق للحفظ: الكلمات مخفية وأماكنها باقية |
+| أين تقع كل كلمة | تلوين كلمة | إخفاء الكلمات مع بقاء أماكنها |
 |:---:|:---:|:---:|
-| ![البيانات: الصفحة ٣](docs/images/page-3-layout.png) | ![مع نص وخط](docs/images/page-3-text.png) | ![تطبيق للحفظ: الكلمات مخفية وأماكنها باقية](docs/images/page-3-hidden.png) |
+| ![الصفحة ٣ وحول كل كلمة حدودها](docs/images/real-page-3-boxes.png) | ![الصفحة ٣ وفيها ست كلمات بالأحمر](docs/images/real-page-3-coloured.png) | ![الصفحة ٣ والكلمات مخفية من الآية ١١](docs/images/real-page-3-hidden.png) |
 
-**هذه الصور تبيّن مواضع السطور فقط**، ولا تشبه الصفحات الحقيقية التي فوقها.
-
-هذه الصور رسمها البرنامج [`examples/draw_page.py`](examples/draw_page.py) وليست مصوّرة من المصحف. النص من [مشروع تنزيل](https://tanzil.net) والخط هو [أميري قرآن](https://github.com/aliftype/amiri)، وكلاهما ليس في هذا المشروع. وعلامات الوقف فيها من ذلك النص، لا من مصحف الشمرلي.
+هذه هي الصفحة ٣ نفسها. رسم البرنامج [`tools/draw_word.py`](tools/draw_word.py) الصور الثلاث من صورة الصفحة والملف `data/word-positions.json`.
 
 ## أي طريقة تحتاج؟
 
@@ -80,7 +78,11 @@ python3 examples/draw_page.py 3 --text quran-uthmani.txt
 
 </div>
 
-تحصل على سطور الشمرلي بحروف الخط الذي عندك، ولن تشبه خط اليد في المصحف.
+تحصل على سطور الشمرلي بحروف الخط الذي عندك. **ولن تشبه خط اليد في المصحف:**
+
+<img src="docs/images/page-3-text.png" width="300" alt="الصفحة ٣ مرسومة بخط رقمي">
+
+هذه الصورة رسمها البرنامج [`examples/draw_page.py`](examples/draw_page.py) وليست مصوّرة من المصحف. النص من [مشروع تنزيل](https://tanzil.net) والخط هو [أميري قرآن](https://github.com/aliftype/amiri)، وكلاهما ليس في هذا المشروع. وعلامات الوقف فيها من ذلك النص، لا من مصحف الشمرلي.
 
 ### ج. المكان فقط
 
@@ -287,7 +289,7 @@ Shamarly page layout by Tasmee (tasmee.net), CC BY 4.0 - https://github.com/Hamz
 
 ### الصور التي قارنّا بها
 
-ليس منها في هذا المشروع إلا الصور الثلاث المصغّرة في أول هذه الصفحة.
+ليس منها في هذا المشروع إلا الصور المصغّرة في أول هذه الصفحة.
 
 - الطبعة المعروفة: صفحات «Shemerly» في [Quran for Android](https://github.com/quran/quran_android).
 - طبعة مجمع الملك فهد على الصفحات نفسها: [m-qpc-shamarly](https://github.com/quran8vs/m-qpc-shamarly) و[shamarly-pages](https://github.com/cooolv/shamarly-pages). كلاهما طبعة واحدة، فنعدّهما مصدرًا واحدًا.
