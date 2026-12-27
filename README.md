@@ -19,7 +19,48 @@ It is free for everyone, also in commercial apps. We only ask for [credit](#how-
 |:---:|:---:|:---:|
 | ![The data: page 3](docs/images/page-3-layout.png) | ![With a text and a font](docs/images/page-3-text.png) | ![A memorising app: words hidden, places kept](docs/images/page-3-hidden.png) |
 
+**These pictures show the line breaks only. The real print looks different:** it is handwritten by Muhammad Saad Haddad. To get the real pages, see [Which way do you need?](#which-way-do-you-need)
+
 Drawn by [`examples/draw_page.py`](examples/draw_page.py), not scanned. The text is from the [Tanzil Project](https://tanzil.net) and the font is [Amiri Quran](https://github.com/aliftype/amiri); neither is in this project. The pause marks are those of that text, not of the Shamarly print.
+
+## Which way do you need?
+
+| You want to | Use | Do not use |
+|---|---|---|
+| **A. Show the real pages**, and hide or colour words on them | the page images (`tools/get_pages.py`) with `data/word-positions.json` | another scan |
+| **B. Draw the pages with a digital font**, with the same lines as Shamarly | `data/shamarly-layout.json` with your own text and font | `word-positions.json`: a font has other widths |
+| **C. Only know where an ayah or a word is** | `data/shamarly-ayahs.csv`, `data/shamarly-items.csv` or the SQLite file | |
+
+### A. The real pages
+
+```
+python3 tools/get_pages.py
+python3 tools/draw_word.py 3 pages/page003.png out.png hide 2:6:3 2:7:1
+```
+
+The first command downloads the 521 page images (about 120 MB) from the server of [Quran for Android](https://github.com/quran/quran_android). The second hides two words on page 3 and needs Pillow.
+
+**The images must be exactly the same as ours.** Another scan can be cut or stretched in another way, and then a word place can be wrong. So `source/page-images.sha256` holds a fingerprint of every page, and the command refuses a page that does not match. Do you have the images already? Check them:
+
+```
+python3 tools/get_pages.py --check FOLDER
+```
+
+In your app, keep the whole image: do not cut it. You may make it bigger or smaller, if width and height change together. The images have a see-through background, so put your page colour under them.
+
+**The images are not in this project and not under its licence.** They show Haddad's handwriting, and we found no licence for them. Ask for permission before you publish them.
+
+### B. A digital font
+
+```
+python3 examples/draw_page.py 3 --text quran-uthmani.txt
+```
+
+You get the Shamarly lines in the letters of your font. It does not look like the handwritten print. More in [Draw a page](#draw-a-page).
+
+### C. Only the place
+
+See [A small example](#a-small-example).
 
 ## Status
 
@@ -144,7 +185,7 @@ Status: **pre-release**. No person has approved it yet.
 {"id":"2:6:1","start":0,"width":0.0451,"sure":true}
 ```
 
-Start and width are parts of the line's length, so they fit every scan of the same print. [docs/FORMAT.md](docs/FORMAT.md) explains every field.
+Start and width are parts of the line's length, so a bigger or smaller copy of the same image fits too. **Use the exact images we measured**, see [The real pages](#a-the-real-pages). We tried no other scan. [docs/FORMAT.md](docs/FORMAT.md) explains every field.
 
 - **Only for Haddad's classic print.** The King Fahd letters have other widths, and their fonts already give them.
 - We measured it ourselves, with our own program, from pictures of the print. We did not read, copy or compare anyone else's word places. The program is in `tools/measure/`. No picture of the print is in this project.
