@@ -76,3 +76,39 @@ Every other data file is made from these two. Fields are split by a tab. `#` sta
 - The places of the 199 stars were compared with the print. They are the same as in the Tanzil text 1.1, except one: the print has it before 47:34, Tanzil before 47:33.
 - The print's own sajda signs are not in the data.
 - Pages 1 and 2 were checked against one print only.
+
+### word-positions.json
+
+Where each word sits. A file of its own, **pre-release**. The line files above do not need it and were not changed by it.
+
+**Only for the classic print in Haddad's hand (521 pages).** Not for the King Fahd letters: there the widths come from the fonts. Not for the newer Shamarly print.
+
+It holds no Quran text. It was measured by our own program from pictures of the print. No list of word places from any other project was read, copied or compared.
+
+`pages` → `lines`. Surah headers are not in it. A basmala line has a box but no words.
+
+| Field of a line | Meaning |
+|---|---|
+| `line`, `kind` | as in the line files. `kind` is `text` or `basmala` |
+| `top`, `height` | the box of the line, as parts of the height of the page picture |
+| `left`, `right` | its two ends, as parts of the width of the page picture, from the left edge |
+| `words` | the words and signs, from right to left |
+| `borders` | the borders between them: the first stands between word 1 and word 2 |
+| `below` | only where ink of this line and the next reach into each other: the border between the two lines |
+
+| Field of a word | Meaning |
+|---|---|
+| `id` | `2:255:3`, or `E` for the ring, `R` for the star |
+| `start` | where it starts. 0 is the **right** end of the line, 1 the left end |
+| `width` | how wide its ink is, as a part of the line's length |
+| `sure` | `false`: we are not sure; look at it before you use it |
+
+`start` and `width` hold for every scan of the same print, whatever its size. They span all the ink of the word, also a tail under the next word. So two neighbours may overlap.
+
+**Borders.** Letters reach over their neighbours. A border is one number where a straight line cuts no ink. Else it is a line of a few points `[x, y]`: `x` like `start`, `y` from 0 (top of the line box) to 1 (its foot). A point may lie a little outside 0 to 1.
+
+**To hide or colour a word**, take what lies between its two borders, inside the line's box. Where a `below` line is given, keep to your side of it: above your own `below`, and under the `below` of the line before. `tools/draw_word.py` does this in a few lines.
+
+**The page picture.** `top`, `height`, `left` and `right` are for pictures cut like those of [Quran for Android](https://github.com/quran/quran_android) (width 1200). If your scan is cut in another way, find the line's box in your scan; `start`, `width` and the borders then still fit.
+
+A pause mark belongs to the word it stands on. The schema is `schema/word-positions.schema.json`.

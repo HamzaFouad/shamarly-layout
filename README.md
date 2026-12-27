@@ -99,6 +99,7 @@ Download the folder. There is nothing to install.
 | `shamarly-items.csv` | one row for each word and sign |
 | `shamarly-ayahs.csv` | where each ayah begins |
 | `shamarly-layout.sqlite` | the three tables in one database |
+| `word-positions.json` | where each word sits on its line (pre-release) |
 
 All columns are explained in [docs/FORMAT.md](docs/FORMAT.md).
 
@@ -129,7 +130,43 @@ Python 3.9 or newer, nothing to install:
 ```
 python3 tools/check.py
 python3 tools/build.py --check
+python3 tools/check_words.py
 python3 -m unittest discover -s tests
+```
+
+## Where each word sits
+
+Status: **pre-release**. No person has approved it yet.
+
+`data/word-positions.json` is a separate file. With it an app can hide or colour one word on a page picture. For each line it has the box. For each word and ring it has the id, the start from the **right** end of the line, and the width.
+
+```json
+{"id":"2:6:1","start":0,"width":0.0451,"sure":true}
+```
+
+Start and width are parts of the line's length, so they fit every scan of the same print. [docs/FORMAT.md](docs/FORMAT.md) explains every field.
+
+- **Only for Haddad's classic print.** The King Fahd letters have other widths, and their fonts already give them.
+- We measured it ourselves, with our own program, from pictures of the print. We did not read, copy or compare anyone else's word places. The program is in `tools/measure/`. No picture of the print is in this project.
+- Where a letter reaches over its neighbour, the border is a line of a few points, so hardly any ink is cut (more than 10 points in 32 words, all marked not sure).
+- 578 words and signs are marked `"sure": false`. Look at those before you use them.
+
+How it was tested, by AI readers and programs, not by people:
+
+| Test | Result |
+|---|---|
+| Every word looked at once by an AI reader | 77,433 words |
+| Quiz 1, new readers, words picked over all 521 pages | 11,866 words: no word in the wrong place, about 30 with a dot or vowel sign of a neighbour |
+| Quizzes 2 to 9, each with new words and new readers | 22,548 words: no word in the wrong place, about 30 with a small fault (one sign, or the end of a letter), between 2 and 10 in each quiz |
+| Quiz 10, again new words and new readers | 2,811 words: no mistake found |
+| Wrong entries we planted in the ten quizzes | 2,002 of 2,375 found: 95% of the wrong letters and words, but only 62% of the wrong single signs |
+
+Every fault was repaired, and its kind was searched on all pages. The last quiz found nothing, but the readers miss about 4 of 10 wrong single signs. So expect that up to about 1 word in 1,000 still has a dot, a vowel sign or a letter end on the wrong side.
+
+To try it on your own page picture (needs Pillow):
+
+```
+python3 tools/draw_word.py -h
 ```
 
 ## How to credit
@@ -205,7 +242,7 @@ This is an independent project. The Shamarly press, the calligrapher's family, t
 | Part | State |
 |---|---|
 | Pause marks of the Shamarly print, with counts | planned |
-| Position of each word on its line | planned |
+| Position of each word on its line | **pre-release**, see [Where each word sits](#where-each-word-sits) |
 
 ## You found a wrong line?
 
