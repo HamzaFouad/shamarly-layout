@@ -19,7 +19,7 @@ It is free for everyone, also in commercial apps. We only ask for [credit](#how-
 |:---:|:---:|:---:|
 | ![The data: page 3](docs/images/page-3-layout.png) | ![With a text and a font](docs/images/page-3-text.png) | ![A memorising app: words hidden, places kept](docs/images/page-3-hidden.png) |
 
-**These pictures show the line breaks only. The real print looks different:** it is handwritten by Muhammad Saad Haddad. To get the real pages, see [Which way do you need?](#which-way-do-you-need)
+**These pictures show the line breaks only. The real print looks different:** it is handwritten by Muhammad Saad Haddad. **See real pages at their source: [page 3](https://files.quran.app/hafs/shemerly/width_1200/page003.png), [page 101](https://files.quran.app/hafs/shemerly/width_1200/page101.png), [page 521](https://files.quran.app/hafs/shemerly/width_1200/page521.png).** To get them all, see [Which way do you need?](#which-way-do-you-need)
 
 Drawn by [`examples/draw_page.py`](examples/draw_page.py), not scanned. The text is from the [Tanzil Project](https://tanzil.net) and the font is [Amiri Quran](https://github.com/aliftype/amiri); neither is in this project. The pause marks are those of that text, not of the Shamarly print.
 
