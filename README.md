@@ -11,15 +11,25 @@ This project says which words stand on which line of the classic Shamarly mushaf
 
 Many people memorise the Quran from this print. They remember where a word stands on the page. With this data, an app can keep each word on the page and line they know.
 
-The data holds no Quran text, no scans of the print and no fonts. Words are named by number: `2:255:3` is surah 2, ayah 255, word 3.
+The data files hold no Quran text, no page images and no fonts. Words are named by number: `2:255:3` is surah 2, ayah 255, word 3.
 
 It is free for everyone, also in commercial apps. We only ask for [credit](#how-to-credit).
+
+## The real pages
+
+| Page 3 | Page 101 | Page 521 |
+|:---:|:---:|:---:|
+| ![Page 3 of the Shamarly mushaf](docs/images/real-page-3.png) | ![Page 101 of the Shamarly mushaf](docs/images/real-page-101.png) | ![Page 521 of the Shamarly mushaf](docs/images/real-page-521.png) |
+
+This is the Shamarly mushaf («مصحف الشمرلي»), handwritten by Muhammad Saad Haddad. The images come from [Quran for Android](https://github.com/quran/quran_android). They are shown here smaller, with credit, so that you know which print this is. They are **not** under this project's licence. If you hold rights in them and want them removed, open an issue. To get all 521 pages at full size, see [Which way do you need?](#which-way-do-you-need)
+
+## What the data gives you
 
 | The data: page 3 | With a text and a font | A memorising app: words hidden, places kept |
 |:---:|:---:|:---:|
 | ![The data: page 3](docs/images/page-3-layout.png) | ![With a text and a font](docs/images/page-3-text.png) | ![A memorising app: words hidden, places kept](docs/images/page-3-hidden.png) |
 
-**These pictures show the line breaks only. The real print looks different:** it is handwritten by Muhammad Saad Haddad. **See real pages at their source: [page 3](https://files.quran.app/hafs/shemerly/width_1200/page003.png), [page 101](https://files.quran.app/hafs/shemerly/width_1200/page101.png), [page 521](https://files.quran.app/hafs/shemerly/width_1200/page521.png).** To get them all, see [Which way do you need?](#which-way-do-you-need)
+**These pictures show the line breaks only.** They do not look like the real pages above.
 
 Drawn by [`examples/draw_page.py`](examples/draw_page.py), not scanned. The text is from the [Tanzil Project](https://tanzil.net) and the font is [Amiri Quran](https://github.com/aliftype/amiri); neither is in this project. The pause marks are those of that text, not of the Shamarly print.
 
@@ -48,7 +58,7 @@ python3 tools/get_pages.py --check FOLDER
 
 In your app, keep the whole image: do not cut it. You may make it bigger or smaller, if width and height change together. The images have a see-through background, so put your page colour under them.
 
-**The images are not in this project and not under its licence.** They show Haddad's handwriting, and we found no licence for them. Ask for permission before you publish them.
+**The full-size images are not in this project and not under its licence.** They show Haddad's handwriting, and their source states no licence. Before you publish them, make sure that you may.
 
 ### B. A digital font
 
@@ -188,7 +198,7 @@ Status: **pre-release**. No person has approved it yet.
 Start and width are parts of the line's length, so a bigger or smaller copy of the same image fits too. **Use the exact images we measured**, see [The real pages](#a-the-real-pages). We tried no other scan. [docs/FORMAT.md](docs/FORMAT.md) explains every field.
 
 - **Only for Haddad's classic print.** The King Fahd letters have other widths, and their fonts already give them.
-- We measured it ourselves, with our own program, from pictures of the print. We did not read, copy or compare anyone else's word places. The program is in `tools/measure/`. No picture of the print is in this project.
+- We measured it ourselves, with our own program, from pictures of the print. We did not read, copy or compare anyone else's word places. The program is in `tools/measure/`. No full-size page image is in this project.
 - Where a letter reaches over its neighbour, the border is a line of a few points, so hardly any ink is cut (more than 10 points in 32 words, all marked not sure).
 - 578 words and signs are marked `"sure": false`. Look at those before you use them.
 
@@ -259,7 +269,7 @@ What we know is weak:
 
 ### Pictures we compared
 
-Nothing from them is in this project.
+Only the three small page images at the top of this page are in this project.
 
 - The classic print: the "Shemerly" pages of [Quran for Android](https://github.com/quran/quran_android).
 - The King Fahd edition on the same pages: [m-qpc-shamarly](https://github.com/quran8vs/m-qpc-shamarly) and [shamarly-pages](https://github.com/cooolv/shamarly-pages). Both show the same edition, so they count as one.

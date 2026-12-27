@@ -109,6 +109,6 @@ It holds no Quran text. It was measured by our own program from pictures of the 
 
 **To hide or colour a word**, take what lies between its two borders, inside the line's box. Where a `below` line is given, keep to your side of it: above your own `below`, and under the `below` of the line before. `tools/draw_word.py` does this in a few lines.
 
-**The page picture.** `top`, `height`, `left` and `right` are for pictures cut like those of [Quran for Android](https://github.com/quran/quran_android) (width 1200). Use exactly those images: `tools/get_pages.py` fetches them and compares each with its fingerprint in `source/page-images.sha256`. They are not in this project and not under its licence.
+**The page picture.** `top`, `height`, `left` and `right` are for pictures cut like those of [Quran for Android](https://github.com/quran/quran_android) (width 1200). Use exactly those images: `tools/get_pages.py` fetches them and compares each with its fingerprint in `source/page-images.sha256`. The full-size images are not in this project and not under its licence.
 
 A pause mark belongs to the word it stands on. The schema is `schema/word-positions.schema.json`.
