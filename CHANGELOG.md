@@ -22,6 +22,7 @@ Added, pre-release:
 - `tools/check_words.py`, `tools/draw_word.py`, `tools/measure/`, `schema/word-positions.schema.json`.
 - `tools/get_pages.py` and `source/page-images.sha256`: fetch the exact page images we measured, and refuse any other. The images are not in this project.
 - Fixed: `tools/draw_word.py` drew the see-through background of the page images black.
+- Three small images of real pages in the README, with credit. They are not under this project's licence.
 - A guide in the README: which file to use for what.
 
 Planned: pause marks.

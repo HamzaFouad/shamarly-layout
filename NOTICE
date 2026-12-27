@@ -11,7 +11,11 @@ folder) are under CC BY 4.0, see LICENSE-DATA. Credit line for the data:
 Shamarly page layout by Tasmee (tasmee.net), CC BY 4.0
 https://github.com/HamzaFouad/shamarly-layout
 
-The pictures in docs/images/ were drawn from the data. The Quran text seen in them is
+The files docs/images/real-page-*.png are small images of three pages of the Shamarly mushaf,
+handwritten by Muhammad Saad Haddad, taken from Quran for Android. They are not ours and are
+under neither licence of this project.
+
+The other pictures in docs/images/ were drawn from the data. The Quran text seen in them is
 the Tanzil Quran Text (Uthmani, version 1.1), Copyright (C) 2007-2026 Tanzil Project,
 CC BY 3.0, https://tanzil.net. The font seen in them is Amiri Quran, SIL Open Font License 1.1.
 Neither the text nor the font is part of this project.
