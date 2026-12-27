@@ -8,6 +8,7 @@ def load_marks():
 from pieces import centres
 BD=pickle.load(open(H+'body.pkl','rb'))
 FX=None;DG=[]
+BAS=json.load(open(H+'basfix.json'))      # signs and letters of a basmala that had no owner, or were given to the line below
 def fixes(p):
     global FX
     if FX is None:
@@ -16,7 +17,7 @@ def fixes(p):
         for q,v in (json.load(open(H+'auto.json')) if os.path.exists(H+'auto.json') else {}).items():
             for i,w in v.items():FX.setdefault(q,{}).setdefault(i,w)
         for q,v in (json.load(open(H+'dotown.json')) if os.path.exists(H+'dotown.json') else {}).items():FX.setdefault(q,{}).update(v)     # signs cut off by dotcut.py
-    return {int(i):tuple(v) if v else None for i,v in FX.get(str(p),{}).items()}
+    return {int(i):tuple(v) if v else None for i,v in {**FX.get(str(p),{}),**BAS.get(str(p),{})}.items()}
 def seamfix(p,W,K):
     """two kinds of joints that the cuts set a little off: an alef that runs up into the stroke of the next kaf (the alef goes up to the stroke),
     and the long flat tail of the next fi/li/kaf (it goes on to the standing stroke of the letter before)"""
@@ -184,8 +185,14 @@ def feet(p,W,K):
                 if j-i>9:break
                 W[e,i:j+1]=b;e+=1
     return W
+DOTS={69:(401,25,9,4,'4:35:17'),135:(314,23,9,6,'7:131:13'),165:(109,20,8,6,'9:103:13'),205:(339,33,9,5,'13:7:9'),120:(964,643,8,6,'6:148:7'),238:(718,395,8,5,'17:63:10')}
+def smalldots(p,W,K):
+    """dots too small to be an ink piece: those of the pause mark on 69, 135, 165 and 205; on 120 and 238 a dot whose meaning is not known"""
+    if p in DOTS:
+        x,y,w,h,i=DOTS[p];k=next((n,v[2].index(i)) for (q,n),v in LAY.items() if q==p and i in v[2]);s=np.s_[y:y+h,x:x+w];W=W.copy();W[s][(W[s]==0)&(load(p)[s]<200)]=K.index(k)+1
+    return W
 def byhand(p,W,K):
-    W=feet(p,W,K)
+    W=smalldots(p,feet(p,W,K),K)
     for q,x0,x1,y0,y1,f,t in PIX:
         if q==p and (f is None or f in K) and t in K:w=W[y0:y1+1,x0:x1+1];w[(w>0) if f is None else (w==K.index(f)+1)]=K.index(t)+1
     return W

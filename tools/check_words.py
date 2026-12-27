@@ -95,6 +95,8 @@ def check(root=ROOT):
             if "below" in x:
                 points(x["below"], bad, where)
             if kind != "text":
+                if p["page"] > 2 and x["right"] - x["left"] < 0.8:
+                    bad.append(f"{where}: the basmala box is too narrow, a part of it is left out")
                 if "words" in x:
                     bad.append(f"{where}: a basmala line has no words here")
                 continue

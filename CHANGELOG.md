@@ -23,6 +23,7 @@ Added, pre-release:
 - `tools/get_pages.py` and `source/page-images.sha256`: fetch the exact page images we measured, and refuse any other. The images are not in this project.
 - Fixed: `tools/draw_word.py` drew the see-through background of the page images black.
 - Small images of real pages in the README, with credit. They are not under this project's licence.
+- Fixed in `word-positions.json`: small signs that belonged to no word (pages 69, 135, 165, 205, 238), a kasra of the basmala given to 70:1:1, and the boxes of the basmalas on pages 483 and 520, which left out «بسم». Ten lines changed.
 - A guide in the README: which file to use for what.
 
 Planned: pause marks.
