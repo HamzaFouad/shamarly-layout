@@ -20,5 +20,8 @@ Added, pre-release:
 
 - `data/word-positions.json`: where each of the 77,433 words and 6,435 signs sits on its line. A separate file. The line files did not change.
 - `tools/check_words.py`, `tools/draw_word.py`, `tools/measure/`, `schema/word-positions.schema.json`.
+- `tools/get_pages.py` and `source/page-images.sha256`: fetch the exact page images we measured, and refuse any other. The images are not in this project.
+- Fixed: `tools/draw_word.py` drew the see-through background of the page images black.
+- A guide in the README: which file to use for what.
 
 Planned: pause marks.

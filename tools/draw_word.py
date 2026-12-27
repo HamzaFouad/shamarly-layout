@@ -79,7 +79,9 @@ def find(lines, word):
 
 def draw(page, picture, how, words, root=ROOT, colour=(205, 25, 25), paper=(255, 255, 255)):
     """the picture with the words hidden ("hide"), coloured ("colour"), or with all boxes ("boxes")"""
-    lines, im = load(page, root), picture.convert("RGB")
+    lines, picture = load(page, root), picture.convert("RGBA")
+    im = Image.new("RGB", picture.size, paper)  # the page images have no background of their own
+    im.paste(picture, mask=picture.getchannel("A"))
     for word in words:
         m = mask(lines, *find(lines, word), im.size)
         if how == "hide":

@@ -103,12 +103,12 @@ It holds no Quran text. It was measured by our own program from pictures of the 
 | `width` | how wide its ink is, as a part of the line's length |
 | `sure` | `false`: we are not sure; look at it before you use it |
 
-`start` and `width` hold for every scan of the same print, whatever its size. They span all the ink of the word, also a tail under the next word. So two neighbours may overlap.
+`start` and `width` hold for the images we measured, at any size. No other scan was tried. They span all the ink of the word, also a tail under the next word. So two neighbours may overlap.
 
 **Borders.** Letters reach over their neighbours. A border is one number where a straight line cuts no ink. Else it is a line of a few points `[x, y]`: `x` like `start`, `y` from 0 (top of the line box) to 1 (its foot). A point may lie a little outside 0 to 1.
 
 **To hide or colour a word**, take what lies between its two borders, inside the line's box. Where a `below` line is given, keep to your side of it: above your own `below`, and under the `below` of the line before. `tools/draw_word.py` does this in a few lines.
 
-**The page picture.** `top`, `height`, `left` and `right` are for pictures cut like those of [Quran for Android](https://github.com/quran/quran_android) (width 1200). If your scan is cut in another way, find the line's box in your scan; `start`, `width` and the borders then still fit.
+**The page picture.** `top`, `height`, `left` and `right` are for pictures cut like those of [Quran for Android](https://github.com/quran/quran_android) (width 1200). Use exactly those images: `tools/get_pages.py` fetches them and compares each with its fingerprint in `source/page-images.sha256`. They are not in this project and not under its licence.
 
 A pause mark belongs to the word it stands on. The schema is `schema/word-positions.schema.json`.
